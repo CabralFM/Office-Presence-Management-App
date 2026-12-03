@@ -33,7 +33,7 @@ export default {
   'geo.err1': "Permissão de localização negada. Autorize nas definições do navegador ou responda manualmente.",
   'geo.autoDone': "🏢 Escritório registado pela localização (a {dist}).",
   'sem.withPlan': "Com o planeamento: {pct} no escritório",
-  'sem.toPlan': "faltam planear {n}",
+  'sem.toPlan': 'faltam {n} dias de escritório',
   'sem.seePlan': "Ver planeamento",
   'sem.barTitle': "Escuro: feito · claro: planeado",
   'sem.planned': "planeados",
@@ -120,4 +120,7 @@ export default {
   "stats.code": "Código anónimo deste aparelho: {code}…",
   "about.privacyStats": "<b>Estatísticas anónimas (opcional):</b> só se aceitar, a app envia no máximo uma vez por dia um código aleatório do aparelho, o dia, a versão, o idioma, o país do escritório, o tipo de regra e o tipo de aparelho para uma folha de cálculo do autor da app, para saber quantas pessoas a usam e com que frequência. Sem nomes, e-mails, presenças, localização nem IP. Desligar em Definições apaga o que foi enviado.",
   "news.v21": "Estatísticas anónimas de utilização, só com o seu consentimento (desligáveis em Definições).",
+  'plan.swap': "Faltam {n} dia(s) de escritório para o mínimo. Troque {swap} dos dias planeados em 🏠 para 🏢 (toque no dia).",
+  'alert.planSwap': "O seu planeamento fica {need} dia(s) abaixo do mínimo de escritório. Troque {swap} dos dias planeados em casa para escritório (Planeamento → toque no dia).",
+  "sem.binding": "Meta obrigatória: {period} — pelo menos {required} de {base} dias no escritório. Semanas e meses são só referência de ritmo: um mês abaixo da percentagem compensa-se nos seguintes.",
 };
