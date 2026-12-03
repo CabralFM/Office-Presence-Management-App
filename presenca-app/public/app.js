@@ -718,7 +718,10 @@ function renderPlanBar(r) {
   let verdict;
   // "Teto" só quando a pessoa ligou o teto rígido de dias em casa. Sem ele, ter casa
   // a mais é o mesmo que ter escritório a menos: diz-se isso, e como resolver.
-  const capOn = Boolean(r.rules.enforceHomeCap);
+  // Mesmo com o teto ligado, só se fala de "teto" quando é ELE a regra mais exigente
+  // (ex.: 60 dias em casa num semestre curto). Senão, quem manda é a % e a mensagem
+  // certa é "faltam N dias de escritório".
+  const capOn = Boolean(r.rules.enforceHomeCap) && r.bindingRule === 'teto';
   if (p.homeOverCap && capOn) verdict = `<span class="low">⚠️ ${h(t('plan.overCap', { n: p.homeOverCap }))}</span>`;
   else if (p.fixedPlannedHome.length) verdict = `<span class="low">⚠️ ${h(t('alert.fixedPlannedHome', { list: p.fixedPlannedHome.map(fmtDM).join(', ') }))}</span>`;
   else if (p.neededAfterPlan === 0)
