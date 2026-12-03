@@ -210,7 +210,7 @@ export default {
   'sem.ruleCap': '{cap}天的居家上限要求办公室{n}天',
   'sem.withPlan': '加上计划：办公室{pct}',
   'sem.credit': '余量{n}天',
-  'sem.toPlan': '还需计划{n}天',
+  'sem.toPlan': '还差{n}个办公日',
   'sem.seePlan': '查看计划',
   'sem.since': '从{date}开始计算。',
   'sem.barTitle': '深色：已完成 · 浅色：已计划',
@@ -552,4 +552,8 @@ export default {
   "news.v21": "匿名使用统计，仅在您同意后启用（可在设置中关闭）。",
   'plan.swap': "距离最低要求还差{n}个办公日。请把{swap}个计划的🏠改为🏢（点击该日）。",
   'alert.planSwap': "您的计划比办公室最低要求少{need}天。请把{swap}个计划居家的日子改为办公室（计划 → 点击该日）。",
+  "sem.binding": "必须达成的目标：{period}——至少{base}天中{required}天在办公室。周和月只是节奏参考：某个月低于该百分比可在之后的月份补上。",
+  "dash.monthsRef": "按月统计（节奏参考）",
+  "alert.monthBelowRef": "{month}结束时办公室占比{pct}%（{decided}天中{office}天）。没有月度目标：只看整个周期的总数——请在接下来的月份补上。",
+  "alert.monthPace": "{month}建议节奏：剩余{open}个工作日中去办公室{rec}天。本周期在{undecided}个待定工作日中还需{need}个办公日。",
 };

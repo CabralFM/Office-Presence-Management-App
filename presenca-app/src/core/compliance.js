@@ -379,10 +379,15 @@ export function buildAlerts(r) {
     add('ok', t('alert.planCovers', { pct: Math.round(r.plan.projectedPct * 100), office: r.plan.officeWithPlan, base: r.totals.base, required: r.requiredOffice, credit }));
   }
 
+  // Meta em % de um período maior que o mês (ex.: 50% por SEMESTRE): só o período é
+  // obrigatório. Semanas e meses servem de referência de ritmo — um mês abaixo de 50%
+  // não é falha, só tem de ser compensado até ao fim do período.
+  const monthIsReference = target === 'percent' && r.rules.period !== 'month';
   if (target === 'percent') {
     for (const m of r.months) {
       if (m.closed && m.officePct !== null && m.officePct < r.rules.officePct / 100) {
-        add(planCovers ? 'info' : 'warn', t(planCovers ? 'alert.monthBelowCovered' : 'alert.monthBelow', { month: cap(m.name), pct: Math.round(m.officePct * 100), office: m.office, decided: m.office + m.home, target: pctTxt }));
+        const key = planCovers ? 'alert.monthBelowCovered' : monthIsReference ? 'alert.monthBelowRef' : 'alert.monthBelow';
+        add(planCovers || monthIsReference ? 'info' : 'warn', t(key, { month: cap(m.name), pct: Math.round(m.officePct * 100), office: m.office, decided: m.office + m.home, target: pctTxt }));
       }
     }
   }
@@ -393,6 +398,17 @@ export function buildAlerts(r) {
     if (w && w.need > 0 && !planCovers) {
       const open = w.open;
       add(w.need > open ? 'danger' : 'info', t(w.need > open ? 'alert.weekLost' : 'alert.weekNeed', { office: w.office, target: w.target, need: w.need, open }));
+    }
+  } else if (monthIsReference) {
+    // Ritmo do mês corrente derivado do que falta no PERÍODO (não de uma "cota do mês").
+    const cur = r.months.find((m) => m.isCurrent);
+    if (cur && cur.open > 0 && r.officeNeeded > 0 && r.status !== 'impossivel' && !planCovers) {
+      // Parte do que falta no período que cabe a este mês, ao ritmo dos dias que restam
+      // (nunca menos do que já planeou). No último mês do período = tudo o que falta.
+      const share = r.totals.undecided > 0 ? Math.ceil((r.officeNeeded * cur.open) / r.totals.undecided - 1e-9) : 0;
+      const rec = Math.min(cur.open, Math.max(share, cur.plannedOffice));
+      const level = rec / cur.open > r.baselinePace + 0.1 ? 'warn' : 'info';
+      add(level, t('alert.monthPace', { month: cur.name, rec, open: cur.open, need: r.officeNeeded, undecided: r.totals.undecided }));
     }
   } else {
     const cur = r.months.find((m) => m.isCurrent);
@@ -409,6 +425,8 @@ export function buildAlerts(r) {
         add('ok', t('alert.monthDone', { month: cap(cur.name), office: cur.office, target: cur.target }));
       }
     }
+  }
+  if (target !== 'daysPerWeek') {
     const curIdx = r.months.findIndex((m) => m.isCurrent);
     const next = r.months[curIdx + 1] || (curIdx === -1 ? r.months.find((m) => !m.closed) : null);
     if (next && next.open > 0 && r.officeNeeded > 0 && !planCovers) {

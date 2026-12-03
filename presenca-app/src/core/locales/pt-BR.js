@@ -224,7 +224,7 @@ export default {
   'sem.ruleCap': 'o teto de {cap} dias em casa obriga a {n} no escritório',
   'sem.withPlan': 'Com o planejamento: {pct} no escritório',
   'sem.credit': { one: 'crédito de {n} dia', other: 'crédito de {n} dias' },
-  'sem.toPlan': 'faltam planejar {n}',
+  'sem.toPlan': 'faltam {n} dias de escritório',
   'sem.seePlan': 'Ver planejamento',
   'sem.since': 'Contagem desde {date}.',
   'sem.barTitle': 'Escuro: feito · claro: planejado',
@@ -576,4 +576,8 @@ export default {
   "news.v21": "Estatísticas anônimas de uso, só com o seu consentimento (desligáveis em Ajustes).",
   'plan.swap': "Faltam {n} dia(s) de escritório para o mínimo. Troque {swap} dos dias planejados em 🏠 para 🏢 (toque no dia).",
   'alert.planSwap': "Seu planejamento fica {need} dia(s) abaixo do mínimo de escritório. Troque {swap} dos dias planejados em casa para escritório (Planejamento → toque no dia).",
+  "sem.binding": "Meta obrigatória: {period} — pelo menos {required} de {base} dias no escritório. Semanas e meses são só referência de ritmo: um mês abaixo da porcentagem compensa-se nos seguintes.",
+  "dash.monthsRef": "Mês a mês (referência de ritmo)",
+  "alert.monthBelowRef": "{month} fechou com {pct}% no escritório ({office} de {decided} dias). Não há meta mensal: só conta o total do período — compense nos próximos meses.",
+  "alert.monthPace": "Ritmo sugerido para {month}: {rec} dos {open} dias úteis que faltam no escritório. No período faltam {need} dias de escritório em {undecided} dias úteis por decidir.",
 };

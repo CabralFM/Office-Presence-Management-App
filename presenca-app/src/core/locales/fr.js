@@ -210,7 +210,7 @@ export default {
   'sem.ruleCap': 'le plafond de {cap} jours à domicile impose {n} au bureau',
   'sem.withPlan': 'Avec le planning : {pct} au bureau',
   'sem.credit': { one: 'crédit de {n} jour', other: 'crédit de {n} jours' },
-  'sem.toPlan': '{n} à planifier',
+  'sem.toPlan': 'il manque {n} jours de bureau',
   'sem.seePlan': 'Voir la planification',
   'sem.since': 'Décompte depuis le {date}.',
   'sem.barTitle': 'Foncé : fait · clair : prévu',
@@ -552,4 +552,8 @@ export default {
   "news.v21": "Statistiques d'utilisation anonymes, uniquement avec votre accord (désactivables dans Réglages).",
   'plan.swap': "Il manque {n} jour(s) de bureau pour le minimum. Passez {swap} des jours prévus 🏠 en 🏢 (touchez le jour).",
   'alert.planSwap': "Votre planning est à {need} jour(s) sous le minimum de bureau. Passez {swap} des jours prévus à domicile en bureau (Planification → touchez le jour).",
+  "sem.binding": "Objectif obligatoire : {period} — au moins {required} jours sur {base} au bureau. Les semaines et les mois ne sont qu’un repère de rythme : un mois sous le pourcentage se rattrape ensuite.",
+  "dash.monthsRef": "Mois par mois (repère de rythme)",
+  "alert.monthBelowRef": "{month} s’est terminé à {pct} % au bureau ({office} sur {decided} jours). Il n’y a pas d’objectif mensuel : seul le total de la période compte — rattrapez les mois suivants.",
+  "alert.monthPace": "Rythme conseillé pour {month} : {rec} des {open} jours ouvrés restants au bureau. Sur la période, il manque {need} jours de bureau sur {undecided} jours ouvrés à décider.",
 };

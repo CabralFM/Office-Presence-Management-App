@@ -122,3 +122,28 @@ test('férias 28–31/12 saem da base; plano 2 dias curto → aviso de trocar ca
   assert.ok(r.alerts.some((a) => /Troque 2 dos dias planejados em casa para escritório/.test(a.text)));
   assert.ok(!r.alerts.some((a) => /só há 0 dias por planejar/.test(a.text)));
 });
+
+test('50% por semestre: só o semestre é obrigatório; meses e semanas são referência', () => {
+  const { call, state } = app('2026-12-03T15:48:00Z');
+  call('PUT', '/api/settings', { rules: { startDate: '2026-11-02' } });
+  // Novembro a 40% (8 escritório, 12 casa): abaixo dos 50%, mas recuperável no semestre.
+  const nov = [];
+  for (let d = 2; d <= 30; d++) {
+    const iso = `2026-11-${String(d).padStart(2, '0')}`;
+    const wd = new Date(iso + 'T12:00:00Z').getUTCDay();
+    if (wd && wd < 6) nov.push(iso);
+  }
+  nov.forEach((d, i) => call('PUT', `/api/days/${d}`, { status: i < 8 ? 'office' : 'home' }));
+  const r = state().report;
+  const novAlert = r.alerts.find((a) => /novembro fechou com/i.test(a.text));
+  assert.ok(novAlert, 'o mês abaixo aparece como referência');
+  assert.equal(novAlert.level, 'info', 'mês abaixo de 50% não é falha');
+  assert.match(novAlert.text, /Não há meta mensal/);
+  assert.ok(!r.alerts.some((a) => /própria cota|já não fecha na meta/.test(a.text)), 'sem "cota do mês"');
+  assert.ok(r.alerts.some((a) => /Ritmo sugerido para Dezembro/i.test(a.text)));
+  // A meta é a do semestre: 21 de 41.
+  assert.equal(r.requiredOffice, 21);
+  // Com regra mensal ("50% por mês"), aí sim o mês é obrigatório.
+  call('PUT', '/api/settings', { rules: { period: 'month' } });
+  assert.ok(!state().report.alerts.some((a) => /Não há meta mensal/.test(a.text)));
+});

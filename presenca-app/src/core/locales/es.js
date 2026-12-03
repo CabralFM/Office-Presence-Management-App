@@ -210,7 +210,7 @@ export default {
   'sem.ruleCap': 'el tope de {cap} días en casa obliga a {n} en la oficina',
   'sem.withPlan': 'Con la planificación: {pct} en la oficina',
   'sem.credit': { one: 'crédito de {n} día', other: 'crédito de {n} días' },
-  'sem.toPlan': 'faltan por planificar {n}',
+  'sem.toPlan': 'faltan {n} días de oficina',
   'sem.seePlan': 'Ver planificación',
   'sem.since': 'Cómputo desde el {date}.',
   'sem.barTitle': 'Oscuro: hecho · claro: planificado',
@@ -552,4 +552,8 @@ export default {
   "news.v21": "Estadísticas anónimas de uso, solo con su consentimiento (desactivables en Ajustes).",
   'plan.swap': "Faltan {n} día(s) de oficina para el mínimo. Cambie {swap} de los días planificados en 🏠 a 🏢 (toque el día).",
   'alert.planSwap': "Su planificación queda {need} día(s) por debajo del mínimo de oficina. Cambie {swap} de los días planificados en casa a oficina (Planificación → toque el día).",
+  "sem.binding": "Meta obligatoria: {period} — al menos {required} de {base} días en la oficina. Semanas y meses son solo referencia de ritmo: un mes por debajo del porcentaje se compensa en los siguientes.",
+  "dash.monthsRef": "Mes a mes (referencia de ritmo)",
+  "alert.monthBelowRef": "{month} cerró con un {pct}% en la oficina ({office} de {decided} días). No hay meta mensual: solo cuenta el total del período — compénselo en los próximos meses.",
+  "alert.monthPace": "Ritmo sugerido para {month}: {rec} de los {open} días laborables que quedan en la oficina. En el período faltan {need} días de oficina en {undecided} días laborables por decidir.",
 };

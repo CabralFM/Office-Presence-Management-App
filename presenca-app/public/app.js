@@ -473,10 +473,14 @@ function renderSemester() {
         }. <a href="#planejamento">${h(t('sem.seePlan'))}</a></p>`
       : '';
   let ruleLine = `${h(t('sem.rule'))}: <b>${h(ruleText(r.rules))}</b>`;
+  // Meta em % de semestre/trimestre/ano: só o período conta; semanas e meses são referência.
+  const binding =
+    isPct && r.rules.period !== 'month' ? `<p class="binding">🎯 ${t('sem.binding', { period: `<b>${label}</b>`, required: `<b>${r.requiredOffice}</b>`, base: tt.base })}</p>` : '';
   if (isPct) ruleLine += ` — ${t('sem.rulePct', { pct: r.rules.officePct, base: tt.base, n: r.requiredByPct })}`;
   if (r.bindingRule === 'teto') ruleLine += ` — ${t('sem.ruleCap', { cap: r.homeCap, n: `<b>${r.requiredOffice}</b>` })}`;
   $('#semester-card').innerHTML = `
     <h3>${label} <span class="badge ${r.status}">${h(t(`state.${r.status}`))}</span></h3>
+    ${binding}
     ${planLine}
     ${r.startDate ? `<p class="hint">📌 ${t('sem.since', { date: `<b>${fmtFull(r.startDate)}</b>` })}</p>` : ''}
     <div class="bar" title="${h(t('sem.barTitle'))}"><i class="plan" style="width:${planPct}%"></i><i style="width:${donePct}%"></i></div>
@@ -499,6 +503,8 @@ function renderAlerts() {
 
 function renderMonths() {
   const target = S.report.rules.officePct / 100;
+  const ref = S.report.rules.target === 'percent' && S.report.rules.period !== 'month';
+  $('#months-title').textContent = t(ref ? 'dash.monthsRef' : 'dash.months');
   $('#months-table').innerHTML = `
     <thead><tr><th>${h(t('mt.month'))}</th><th>${h(t('mt.workdays'))}</th><th>🏢</th><th>🏠</th><th>🌴</th><th>${h(t('mt.pct'))}</th><th>${h(t('mt.withPlan'))}</th><th>${h(t('mt.suggested'))}</th></tr></thead>
     <tbody>${S.report.months

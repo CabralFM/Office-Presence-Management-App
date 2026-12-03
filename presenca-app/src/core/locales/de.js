@@ -210,7 +210,7 @@ export default {
   'sem.ruleCap': 'die Obergrenze von {cap} Homeoffice-Tagen erfordert {n} im Büro',
   'sem.withPlan': 'Mit Planung: {pct} im Büro',
   'sem.credit': { one: 'Guthaben {n} Tag', other: 'Guthaben {n} Tage' },
-  'sem.toPlan': 'noch {n} zu planen',
+  'sem.toPlan': 'es fehlen {n} Bürotage',
   'sem.seePlan': 'Zur Planung',
   'sem.since': 'Zählung seit {date}.',
   'sem.barTitle': 'Dunkel: erledigt · hell: geplant',
@@ -552,4 +552,8 @@ export default {
   "news.v21": "Anonyme Nutzungsstatistik, nur mit Ihrer Zustimmung (in den Einstellungen abschaltbar).",
   'plan.swap': "Es fehlen {n} Bürotag(e) zum Minimum. Ändern Sie {swap} der geplanten 🏠-Tage zu 🏢 (Tag antippen).",
   'alert.planSwap': "Ihre Planung liegt {need} Bürotag(e) unter dem Minimum. Ändern Sie {swap} der geplanten Homeoffice-Tage zu Büro (Planung → Tag antippen).",
+  "sem.binding": "Verbindliches Ziel: {period} — mindestens {required} von {base} Tagen im Büro. Wochen und Monate sind nur Orientierung: ein Monat unter dem Prozentsatz lässt sich später ausgleichen.",
+  "dash.monthsRef": "Monat für Monat (Orientierung)",
+  "alert.monthBelowRef": "{month} endete mit {pct} % im Büro ({office} von {decided} Tagen). Es gibt kein Monatsziel: nur die Summe des Zeitraums zählt — in den nächsten Monaten ausgleichen.",
+  "alert.monthPace": "Empfohlenes Tempo für {month}: {rec} der {open} verbleibenden Arbeitstage im Büro. Im Zeitraum fehlen noch {need} Bürotage bei {undecided} offenen Arbeitstagen.",
 };
