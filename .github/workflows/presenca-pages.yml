@@ -75,6 +75,12 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: presenca-app/dist
+      # O GitHub às vezes demora uns segundos a "ver" o pacote acabado de enviar, e o
+      # deploy falha com 'No artifacts named "github-pages"' (aconteceu a 03/12/2026).
+      # Esperar 20 s evita isso; repetir a execução antiga NÃO resolve (fica com 2 pacotes).
+      - if: steps.latest2.outputs.ok == 'true'
+        name: Aguardar o GitHub registar o pacote
+        run: sleep 20
       - id: deploy
         if: steps.latest2.outputs.ok == 'true'
         uses: actions/deploy-pages@v4
