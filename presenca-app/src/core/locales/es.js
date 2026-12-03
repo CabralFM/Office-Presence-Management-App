@@ -550,4 +550,6 @@ export default {
   "stats.code": "Código anónimo de este dispositivo: {code}…",
   "about.privacyStats": "<b>Estadísticas anónimas (opcional):</b> solo si usted acepta, la app envía como máximo una vez al día un código aleatorio del dispositivo, el día, la versión, el idioma, el país de la oficina, el tipo de regla y el tipo de dispositivo a una hoja de cálculo del autor de la app, para saber cuántas personas la usan y con qué frecuencia. Sin nombres, correos, presencias, ubicación ni IP. Desactivarlo en Ajustes borra lo enviado.",
   "news.v21": "Estadísticas anónimas de uso, solo con su consentimiento (desactivables en Ajustes).",
+  'plan.swap': "Faltan {n} día(s) de oficina para el mínimo. Cambie {swap} de los días planificados en 🏠 a 🏢 (toque el día).",
+  'alert.planSwap': "Su planificación queda {need} día(s) por debajo del mínimo de oficina. Cambie {swap} de los días planificados en casa a oficina (Planificación → toque el día).",
 };

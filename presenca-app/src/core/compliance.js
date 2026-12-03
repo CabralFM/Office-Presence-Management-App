@@ -421,7 +421,10 @@ export function buildAlerts(r) {
   else if (target === 'percent' && r.homeLeft <= 10 && r.totals.undecided > 0) add('warn', t('alert.homeLeft', { n: r.homeLeft }));
 
   if (!r.plan.feasible && r.status !== 'impossivel' && (r.totals.plannedOffice || r.totals.plannedHome) && !r.plan.fixedPlannedHome.length) {
-    add('warn', t('alert.planShort', { need: r.plan.neededAfterPlan, free: r.plan.unplanned }));
+    const swap = r.plan.neededAfterPlan - r.plan.unplanned;
+    // Sem dias livres, a solução é trocar dias planeados de casa para escritório.
+    if (swap > 0 && swap <= r.totals.plannedHome) add('warn', t('alert.planSwap', { need: r.plan.neededAfterPlan, swap }));
+    else add('warn', t('alert.planShort', { need: r.plan.neededAfterPlan, free: r.plan.unplanned }));
   }
 
   if (r.bindingRule === 'teto') {

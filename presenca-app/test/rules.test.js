@@ -99,3 +99,26 @@ test('trocar o tipo de período volta ao período de hoje', () => {
   assert.equal(state('?period=2026-1').semester.id, '2026'); // pedia semestre, regra agora é anual
   assert.equal(state().semester.label, 'Ano de 2026');
 });
+
+test('férias 28–31/12 saem da base; plano 2 dias curto → aviso de trocar casa por escritório (caso real)', () => {
+  const { call, state } = app('2026-12-03T15:48:00Z');
+  call('PUT', '/api/settings', { rules: { startDate: '2026-11-02' } });
+  const nov = [];
+  for (let d = 2; d <= 27; d++) {
+    const iso = `2026-11-${String(d).padStart(2, '0')}`;
+    const wd = new Date(iso + 'T12:00:00Z').getUTCDay();
+    if (wd && wd < 6) nov.push(iso);
+  }
+  nov.forEach((d, i) => call('PUT', `/api/days/${d}`, { status: i % 2 ? 'home' : 'office' }));
+  mark(call, 'office', ['2026-11-30', '2026-12-03']);
+  mark(call, 'home', ['2026-12-02']);
+  for (const d of ['10', '11', '15', '18', '22']) call('PUT', `/api/days/2026-12-${d}`, { plan: 'office' });
+  for (const d of ['04', '07', '09', '14', '16', '17', '21', '23', '24']) call('PUT', `/api/days/2026-12-${d}`, { plan: 'home' });
+  call('POST', '/api/absences', { type: 'ferias', start: '2026-12-28', end: '2026-12-31' });
+  const r = state().report;
+  // 41 dias úteis (01/12, 08/12 e 25/12 são feriados em Lisboa) − 4 de férias = 37 → mínimo 19
+  assert.deepEqual([r.totals.working, r.totals.absence, r.totals.base, r.requiredOffice], [41, 4, 37, 19]);
+  assert.deepEqual([r.plan.officeWithPlan, r.plan.neededAfterPlan, r.plan.unplanned], [17, 2, 0]);
+  assert.ok(r.alerts.some((a) => /Troque 2 dos dias planejados em casa para escritório/.test(a.text)));
+  assert.ok(!r.alerts.some((a) => /só há 0 dias por planejar/.test(a.text)));
+});

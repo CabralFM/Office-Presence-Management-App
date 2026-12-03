@@ -550,4 +550,6 @@ export default {
   "stats.code": "Anonymous code of this device: {code}…",
   "about.privacyStats": "<b>Anonymous statistics (optional):</b> only if you agree, the app sends at most once a day a random device code, the day, the version, the language, the office country, the rule type and the device type to a spreadsheet owned by the app's author, to know how many people use it and how often. No names, emails, attendance, location or IP. Turning it off in Settings deletes what was sent.",
   "news.v21": "Anonymous usage statistics, only with your consent (can be turned off in Settings).",
+  'plan.swap': "{n} office day(s) short of the minimum. Switch {swap} of the days planned 🏠 to 🏢 (tap the day).",
+  'alert.planSwap': "Your plan is {need} office day(s) below the minimum. Switch {swap} of the days planned at home to office (Planning → tap the day).",
 };

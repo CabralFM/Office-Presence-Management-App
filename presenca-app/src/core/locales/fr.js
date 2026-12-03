@@ -550,4 +550,6 @@ export default {
   "stats.code": "Code anonyme de cet appareil : {code}…",
   "about.privacyStats": "<b>Statistiques anonymes (facultatif) :</b> seulement si vous acceptez, l'app envoie au plus une fois par jour un code aléatoire de l'appareil, le jour, la version, la langue, le pays du bureau, le type de règle et le type d'appareil vers un tableur de l'auteur de l'app, pour savoir combien de personnes l'utilisent et à quelle fréquence. Ni nom, ni e-mail, ni présences, ni position, ni IP. Désactiver dans Réglages supprime ce qui a été envoyé.",
   "news.v21": "Statistiques d'utilisation anonymes, uniquement avec votre accord (désactivables dans Réglages).",
+  'plan.swap': "Il manque {n} jour(s) de bureau pour le minimum. Passez {swap} des jours prévus 🏠 en 🏢 (touchez le jour).",
+  'alert.planSwap': "Votre planning est à {need} jour(s) sous le minimum de bureau. Passez {swap} des jours prévus à domicile en bureau (Planification → touchez le jour).",
 };

@@ -574,4 +574,6 @@ export default {
   "stats.code": "Código anônimo deste aparelho: {code}…",
   "about.privacyStats": "<b>Estatísticas anônimas (opcional):</b> só se você aceitar, a app envia no máximo uma vez por dia um código aleatório do aparelho, o dia, a versão, o idioma, o país do escritório, o tipo de regra e o tipo de aparelho para uma planilha do autor da app, para saber quantas pessoas a usam e com que frequência. Sem nomes, e-mails, presenças, localização nem IP. Desligar em Ajustes apaga o que foi enviado.",
   "news.v21": "Estatísticas anônimas de uso, só com o seu consentimento (desligáveis em Ajustes).",
+  'plan.swap': "Faltam {n} dia(s) de escritório para o mínimo. Troque {swap} dos dias planejados em 🏠 para 🏢 (toque no dia).",
+  'alert.planSwap': "Seu planejamento fica {need} dia(s) abaixo do mínimo de escritório. Troque {swap} dos dias planejados em casa para escritório (Planejamento → toque no dia).",
 };

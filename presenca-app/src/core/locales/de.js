@@ -550,4 +550,6 @@ export default {
   "stats.code": "Anonymer Code dieses Geräts: {code}…",
   "about.privacyStats": "<b>Anonyme Statistik (optional):</b> nur mit Ihrer Zustimmung sendet die App höchstens einmal am Tag einen zufälligen Gerätecode, den Tag, die Version, die Sprache, das Land des Büros, die Regelart und die Geräteart an eine Tabelle des App-Autors, um zu wissen, wie viele Menschen sie wie oft nutzen. Keine Namen, E-Mails, Anwesenheiten, Standorte oder IP. Abschalten in den Einstellungen löscht das Gesendete.",
   "news.v21": "Anonyme Nutzungsstatistik, nur mit Ihrer Zustimmung (in den Einstellungen abschaltbar).",
+  'plan.swap': "Es fehlen {n} Bürotag(e) zum Minimum. Ändern Sie {swap} der geplanten 🏠-Tage zu 🏢 (Tag antippen).",
+  'alert.planSwap': "Ihre Planung liegt {need} Bürotag(e) unter dem Minimum. Ändern Sie {swap} der geplanten Homeoffice-Tage zu Büro (Planung → Tag antippen).",
 };

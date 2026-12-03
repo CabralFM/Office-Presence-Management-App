@@ -666,7 +666,13 @@ function renderPlanning() {
     const home = w.home + w.plannedHome;
     const anyEditable = weekDates(w.start).some(editable);
     const goal = target === 'daysPerWeek' ? ` · ${h(t('plan.weekGoal', { office: off, target: w.target }))}${w.isPast ? (w.met ? ' ✅' : ' ❌') : ''}` : '';
-    const cum = w.cumPct == null || target === 'daysPerWeek' ? '' : `<span class="cum ${w.cumPct + 1e-9 >= pctT ? 'good' : 'low'}" title="${h(t('plan.cumTitle'))}">${h(t('plan.cum', { pct: pct(w.cumPct), office: w.cumOffice, base: w.cumBase }))}</span>`;
+    const cumOk =
+      w.cumBase >= r.totals.base
+        ? w.cumOffice >= r.requiredOffice // fim do período: tem de bater o mínimo exato
+        : target === 'percent'
+          ? w.cumOffice >= Math.ceil((w.cumBase * r.rules.officePct) / 100 - 1e-9)
+          : w.cumPct + 1e-9 >= pctT;
+    const cum = w.cumPct == null || target === 'daysPerWeek' ? '' : `<span class="cum ${cumOk ? 'good' : 'low'}" title="${h(t('plan.cumTitle'))}">${h(t('plan.cum', { pct: pct(w.cumPct), office: w.cumOffice, base: w.cumBase }))}</span>`;
     return `<div class="week ${w.isCurrent ? 'current' : ''} ${w.isPast ? 'past' : ''}">
         <header><b>${h(w.isCurrent ? t('plan.thisWeek') : t('plan.weekOf', { date: fmtDM(w.start) }))}</b>
           <span>🏢 ${off} · 🏠 ${home}${w.absence ? ` · 🌴 ${w.absence}` : ''}${w.unplanned ? ` · ${h(t('plan.free', { n: w.unplanned }))}` : ''}${goal} ${cum}</span></header>
@@ -704,13 +710,18 @@ function renderPlanBar(r) {
   const seg = (n, cls, title) => (n > 0 ? `<i class="${cls}" style="width:${(n / base) * 100}%" title="${h(title)}: ${n}"></i>` : '');
   const minPct = (r.requiredOffice / base) * 100;
   let verdict;
-  if (p.homeOverCap) verdict = `<span class="low">⚠️ ${h(t('plan.overCap', { n: p.homeOverCap }))}</span>`;
+  // "Teto" só quando a pessoa ligou o teto rígido de dias em casa. Sem ele, ter casa
+  // a mais é o mesmo que ter escritório a menos: diz-se isso, e como resolver.
+  const capOn = Boolean(r.rules.enforceHomeCap);
+  if (p.homeOverCap && capOn) verdict = `<span class="low">⚠️ ${h(t('plan.overCap', { n: p.homeOverCap }))}</span>`;
   else if (p.fixedPlannedHome.length) verdict = `<span class="low">⚠️ ${h(t('alert.fixedPlannedHome', { list: p.fixedPlannedHome.map(fmtDM).join(', ') }))}</span>`;
   else if (p.neededAfterPlan === 0)
     verdict = `<span class="good">✅ ${h(p.credit > 0 ? t(p.unplanned ? 'plan.okCreditFree' : 'plan.okCredit', { n: p.credit, free: p.unplanned }) : t(p.unplanned ? 'plan.okFree' : 'plan.ok', { free: p.unplanned }))}</span>`;
   else if (p.neededAfterPlan <= p.unplanned) verdict = h(t('plan.missing', { n: p.neededAfterPlan, free: p.unplanned, home: p.homeFree }));
+  else if (p.neededAfterPlan <= p.unplanned + tt.plannedHome)
+    verdict = `<span class="low">⚠️ ${h(t('plan.swap', { n: p.neededAfterPlan, swap: p.neededAfterPlan - p.unplanned }))}</span>`;
   else verdict = `<span class="low">❌ ${h(t('plan.notEnough', { n: p.neededAfterPlan, free: p.unplanned }))}</span>`;
-  const short = p.homeOverCap
+  const short = p.homeOverCap && capOn
     ? `<span class="low">${h(t('plan.shortOverCap'))}</span>`
     : p.neededAfterPlan === 0
       ? `<span class="good">✅ ${h(r.rules.target === 'percent' ? t('plan.shortCredit', { n: p.credit > 0 ? `+${p.credit}` : '0' }) : t('plan.shortOk'))}</span>`
