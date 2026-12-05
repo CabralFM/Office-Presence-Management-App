@@ -31,6 +31,7 @@ const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0]; // segunda primeiro
 const fmtDM = fmtDayMonth;
 const dayIcon = (rec) => (rec?.status === 'absence' ? ABSENCE_ICON(rec.absenceType) : ICON[rec?.status] || '');
 const dayLabel = (rec) => (rec?.status === 'absence' ? ABSENCE_LABEL(rec.absenceType) : rec?.status ? LABEL(rec.status) : '');
+const capFirst = (s) => s.charAt(0).toLocaleUpperCase(intlLocale()) + s.slice(1);
 const pct = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`);
 
 let S = null; // último estado
@@ -569,7 +570,7 @@ function renderCalendar() {
         .join(' · ');
       cells += `<button class="${dayClasses(iso)}" data-day="${iso}" title="${h(title)}">${trip ? '<span class="trip">✈️</span>' : ''}${d}${rec.status ? `<small>${dayIcon(rec)}</small>` : ''}</button>`;
     }
-    html += `<div class="month"><h3>${h(monthYear(`${cur}-15`))}
+    html += `<div class="month"><h3>${h(capFirst(monthYear(`${cur}-15`)))}
       <small>${mi ? `🏢 ${mi.office} · 🏠 ${mi.home} · ${pct(mi.officePct)}` : ''}</small></h3><div class="cal">${cells}</div></div>`;
     cur = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
   }
@@ -733,7 +734,7 @@ function renderPlanBar(r) {
   const short = p.homeOverCap && capOn
     ? `<span class="low">${h(t('plan.shortOverCap'))}</span>`
     : p.neededAfterPlan === 0
-      ? `<span class="good">✅ ${h(r.rules.target === 'percent' ? t('plan.shortCredit', { n: p.credit > 0 ? `+${p.credit}` : '0' }) : t('plan.shortOk'))}</span>`
+      ? `<span class="good">✅ ${h(r.rules.target === 'percent' ? (p.credit > 0 ? t('plan.shortCredit', { n: `+${p.credit}` }) : t('plan.shortOk')) : t('plan.shortOk'))}</span>`
       : `<span class="low">${h(t('plan.shortMissing', { n: p.neededAfterPlan }))}</span>`;
   $('#plan-bar').innerHTML = `
     <div class="plan-head"><b>${h(t('plan.head', { pct: pct(p.projectedPct) }))}</b> <span class="hint">${h(t('plan.min', { rule: ruleText(r.rules), required: r.requiredOffice, base: tt.base }))}</span> ${short}</div>
