@@ -191,3 +191,10 @@ a { color: var(--link, var(--primary)); }
 @media (prefers-color-scheme: dark) { :root { --link: #6ea8fe; } }
 .month h3 { flex-wrap: wrap; align-items: baseline; row-gap: 2px; }
 .month h3 small { flex-basis: 100%; }
+/* Objetivo do período: a resposta direta, no topo do Painel e do Calendário */
+.goal { margin: 8px 0 12px; padding: 12px; border-radius: 10px; border-inline-start: 5px solid var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--card)); }
+.goal.ok { border-color: var(--home); background: color-mix(in srgb, var(--home) 12%, var(--card)); }
+.goal.lost { border-color: #cf222e; background: color-mix(in srgb, #cf222e 12%, var(--card)); }
+.goal-main { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.goal-sub { margin-top: 4px; color: var(--muted); font-size: 14px; }
+#cal-goal .goal { margin: 0; }

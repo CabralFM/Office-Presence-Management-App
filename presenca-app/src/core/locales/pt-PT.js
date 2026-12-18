@@ -126,4 +126,7 @@ export default {
   "plan.head": "Projeção no fim do período (com o plano): {pct} no escritório",
   "mt.pct": "% até hoje",
   "cal.monthDone": "{pct} no mês até hoje",
+  "goal.planExtra": "O seu planeamento tem {n} dia(s) de escritório a mais do que o necessário.",
+  "goal.planShort": "O seu planeamento tem {n} dia(s) de escritório a menos do que o necessário.",
+  "goal.planExact": "O seu planeamento tem exatamente o necessário.",
 };
