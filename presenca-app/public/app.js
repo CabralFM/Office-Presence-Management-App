@@ -455,6 +455,38 @@ function ruleText(r = S.settings.rules) {
   return `${base}${fixed} · ${t(`periodKind.${r.period || 'semester'}`)}`;
 }
 
+/**
+ * A resposta que interessa, em linguagem direta: quantos dias de escritório ainda
+ * faltam até ao fim do período, em quantos dias úteis, e o que o plano faz com isso.
+ * Usa só o PERÍODO (ex.: semestre) — é a meta obrigatória.
+ */
+function goalHtml() {
+  const r = S.report;
+  if (r.notStarted) return '';
+  const tt = r.totals;
+  const need = r.officeNeeded;
+  const open = tt.undecided;
+  const end = fmtDM(S.semester.end);
+  let main;
+  let cls;
+  if (need === 0) {
+    main = open > 0 ? t('goal.done', { open }) : t('goal.doneEnd');
+    cls = 'ok';
+  } else if (need > open) {
+    main = t('goal.lost', { need, open });
+    cls = 'lost';
+  } else {
+    main = t(r.rules.target === 'percent' ? 'goal.need' : 'goal.needNoHome', { need, open, home: open - need, end });
+    cls = 'need';
+  }
+  let sub = t('goal.status', { office: tt.office, required: r.requiredOffice });
+  if (tt.plannedOffice || tt.plannedHome) {
+    const diff = r.plan.officeWithPlan - r.requiredOffice;
+    sub += ' ' + (diff > 0 ? t('goal.planExtra', { n: diff }) : diff < 0 ? t('goal.planShort', { n: -diff }) : t('goal.planExact'));
+  }
+  return `<div class="goal ${cls}"><div class="goal-main">${h(main)}</div><div class="goal-sub">${h(sub)}</div></div>`;
+}
+
 function renderSemester() {
   const r = S.report;
   const tt = r.totals;
@@ -481,6 +513,7 @@ function renderSemester() {
   if (r.bindingRule === 'teto') ruleLine += ` — ${t('sem.ruleCap', { cap: r.homeCap, n: `<b>${r.requiredOffice}</b>` })}`;
   $('#semester-card').innerHTML = `
     <h3>${label} <span class="badge ${r.status}">${h(t(`state.${r.status}`))}</span></h3>
+    ${goalHtml()}
     ${binding}
     ${planLine}
     ${r.startDate ? `<p class="hint">📌 ${t('sem.since', { date: `<b>${fmtFull(r.startDate)}</b>` })}</p>` : ''}
@@ -547,9 +580,15 @@ function dayClasses(date) {
 }
 
 function renderCalendar() {
+  const goal = goalHtml();
+  $('#cal-goal').hidden = !goal;
+  $('#cal-goal').innerHTML = goal;
   const { start, end } = S.semester;
   let html = '';
-  for (let cur = start.slice(0, 7); cur <= end.slice(0, 7); ) {
+  // Meses inteiramente antes do início da contagem (ex.: admissão em novembro) não se mostram.
+  const sd = S.settings.rules.startDate;
+  const from = sd && sd > start && sd <= end ? sd : start;
+  for (let cur = from.slice(0, 7); cur <= end.slice(0, 7); ) {
     const [y, m] = cur.split('-').map(Number);
     const first = new Date(Date.UTC(y, m - 1, 1));
     const nDays = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -571,7 +610,7 @@ function renderCalendar() {
       cells += `<button class="${dayClasses(iso)}" data-day="${iso}" title="${h(title)}">${trip ? '<span class="trip">✈️</span>' : ''}${d}${rec.status ? `<small>${dayIcon(rec)}</small>` : ''}</button>`;
     }
     html += `<div class="month"><h3>${h(capFirst(monthYear(`${cur}-15`)))}
-      <small>${mi ? `🏢 ${mi.office} · 🏠 ${mi.home} · ${h(t('cal.monthDone', { pct: pct(mi.officePct) }))}` : ''}</small></h3><div class="cal">${cells}</div></div>`;
+      <small>${mi ? `🏢 ${mi.office} · 🏠 ${mi.home} · ${h(t('cal.monthDone', { pct: pct(mi.officePct) }))}${mi.plannedOffice || mi.plannedHome ? ` · ${h(t('cal.monthPlan', { pct: pct(mi.projectedPct) }))}` : ''}` : ''}</small></h3><div class="cal">${cells}</div></div>`;
     cur = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
   }
   $('#calendar').innerHTML = html;

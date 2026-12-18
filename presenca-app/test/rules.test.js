@@ -147,3 +147,25 @@ test('50% por semestre: só o semestre é obrigatório; meses e semanas são ref
   call('PUT', '/api/settings', { rules: { period: 'month' } });
   assert.ok(!state().report.alerts.some((a) => /Não há meta mensal/.test(a.text)));
 });
+
+test('caso real 18/12: faltam 2 dias de escritório nos 4 dias úteis que restam (o resto pode ser casa)', () => {
+  const { call, state } = app('2026-12-18T17:00:00Z');
+  call('PUT', '/api/settings', { rules: { startDate: '2026-11-02' } });
+  const office = new Set(['02', '03', '06', '10', '13', '17', '19', '20', '24', '26', '30']);
+  for (let d = 2; d <= 30; d++) {
+    const dd = String(d).padStart(2, '0');
+    const wd = new Date(`2026-11-${dd}T12:00:00Z`).getUTCDay();
+    if (wd && wd < 6) call('PUT', `/api/days/2026-11-${dd}`, { status: office.has(dd) ? 'office' : 'home' });
+  }
+  mark(call, 'office', ['2026-12-03', '2026-12-04', '2026-12-10', '2026-12-11', '2026-12-15', '2026-12-16']);
+  mark(call, 'home', ['2026-12-02', '2026-12-07', '2026-12-09', '2026-12-14', '2026-12-17', '2026-12-18']);
+  call('POST', '/api/absences', { type: 'ferias', start: '2026-12-28', end: '2026-12-31' });
+  let r = state().report;
+  assert.deepEqual([r.totals.office, r.totals.home, r.requiredOffice, r.officeNeeded, r.totals.undecided], [17, 16, 19, 2, 4]);
+  // Plano com 3 dias de escritório (21, 22, 23) → 1 a mais do que o necessário.
+  for (const d of ['21', '22', '23']) call('PUT', `/api/days/2026-12-${d}`, { plan: 'office' });
+  call('PUT', '/api/days/2026-12-24', { plan: 'home' });
+  r = state().report;
+  assert.equal(r.plan.officeWithPlan - r.requiredOffice, 1);
+  assert.equal(r.officeNeeded, 2, 'o plano não muda o que falta de facto');
+});
