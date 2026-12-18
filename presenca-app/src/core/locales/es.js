@@ -225,7 +225,7 @@ export default {
   'sem.soFar': 'en la oficina hasta ahora',
   'mt.month': 'Mes',
   'mt.workdays': 'Lab.',
-  'mt.pct': '% ofic.',
+  'mt.pct': "% hasta hoy",
   'mt.withPlan': 'c/ plan',
   'mt.suggested': 'Sugerido',
   'mt.recOf': '{rec} de {open}',
@@ -269,7 +269,7 @@ export default {
   'plan.clearConfirm': '¿Borrar toda la planificación futura? (Los registros y ausencias se mantienen.)',
   'plan.cleared': { one: '{n} día borrado.', other: '{n} días borrados.' },
   'plan.filled': { one: '{n} día planificado.', other: '{n} días planificados.' },
-  'plan.head': 'Proyección: {pct} en la oficina',
+  'plan.head': "Proyección al final del período (con el plan): {pct} en la oficina",
   'plan.min': '{rule} → mínimo {required} de {base}',
   'plan.minimum': 'Mínimo',
   'plan.segOffice': 'Oficina (hecho)',
@@ -556,4 +556,5 @@ export default {
   "dash.monthsRef": "Mes a mes (referencia de ritmo)",
   "alert.monthBelowRef": "{month} cerró con un {pct}% en la oficina ({office} de {decided} días). No hay meta mensual: solo cuenta el total del período — compénselo en los próximos meses.",
   "alert.monthPace": "Ritmo sugerido para {month}: {rec} de los {open} días laborables que quedan en la oficina. En el período faltan {need} días de oficina en {undecided} días laborables por decidir.",
+  "cal.monthDone": "{pct} en el mes hasta hoy",
 };

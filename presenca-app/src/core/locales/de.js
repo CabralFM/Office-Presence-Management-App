@@ -225,7 +225,7 @@ export default {
   'sem.soFar': 'bisher im Büro',
   'mt.month': 'Monat',
   'mt.workdays': 'AT',
-  'mt.pct': '% Büro',
+  'mt.pct': "% bisher",
   'mt.withPlan': 'm. Plan',
   'mt.suggested': 'Empfohlen',
   'mt.recOf': '{rec} von {open}',
@@ -269,7 +269,7 @@ export default {
   'plan.clearConfirm': 'Gesamte zukünftige Planung löschen? (Einträge und Abwesenheiten bleiben.)',
   'plan.cleared': { one: '{n} Tag geleert.', other: '{n} Tage geleert.' },
   'plan.filled': { one: '{n} Tag geplant.', other: '{n} Tage geplant.' },
-  'plan.head': 'Prognose: {pct} im Büro',
+  'plan.head': "Prognose zum Periodenende (mit Planung): {pct} im Büro",
   'plan.min': '{rule} → Minimum {required} von {base}',
   'plan.minimum': 'Minimum',
   'plan.segOffice': 'Büro (erledigt)',
@@ -556,4 +556,5 @@ export default {
   "dash.monthsRef": "Monat für Monat (Orientierung)",
   "alert.monthBelowRef": "{month} endete mit {pct} % im Büro ({office} von {decided} Tagen). Es gibt kein Monatsziel: nur die Summe des Zeitraums zählt — in den nächsten Monaten ausgleichen.",
   "alert.monthPace": "Empfohlenes Tempo für {month}: {rec} der {open} verbleibenden Arbeitstage im Büro. Im Zeitraum fehlen noch {need} Bürotage bei {undecided} offenen Arbeitstagen.",
+  "cal.monthDone": "{pct} im Monat bisher",
 };

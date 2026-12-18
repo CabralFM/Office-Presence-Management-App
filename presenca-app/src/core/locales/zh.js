@@ -225,7 +225,7 @@ export default {
   'sem.soFar': '目前办公室占比',
   'mt.month': '月份',
   'mt.workdays': '工作日',
-  'mt.pct': '办公%',
+  'mt.pct': "至今%",
   'mt.withPlan': '含计划',
   'mt.suggested': '建议',
   'mt.recOf': '{open}中{rec}',
@@ -269,7 +269,7 @@ export default {
   'plan.clearConfirm': '删除所有未来计划？（登记和缺勤会保留。）',
   'plan.cleared': '已清除{n}天。',
   'plan.filled': '已计划{n}天。',
-  'plan.head': '预测：办公室{pct}',
+  'plan.head': "周期结束时预测（含计划）：办公室{pct}",
   'plan.min': '{rule} → {base}中最少{required}',
   'plan.minimum': '最低',
   'plan.segOffice': '办公室（已完成）',
@@ -556,4 +556,5 @@ export default {
   "dash.monthsRef": "按月统计（节奏参考）",
   "alert.monthBelowRef": "{month}结束时办公室占比{pct}%（{decided}天中{office}天）。没有月度目标：只看整个周期的总数——请在接下来的月份补上。",
   "alert.monthPace": "{month}建议节奏：剩余{open}个工作日中去办公室{rec}天。本周期在{undecided}个待定工作日中还需{need}个办公日。",
+  "cal.monthDone": "本月至今{pct}",
 };

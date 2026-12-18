@@ -571,7 +571,7 @@ function renderCalendar() {
       cells += `<button class="${dayClasses(iso)}" data-day="${iso}" title="${h(title)}">${trip ? '<span class="trip">✈️</span>' : ''}${d}${rec.status ? `<small>${dayIcon(rec)}</small>` : ''}</button>`;
     }
     html += `<div class="month"><h3>${h(capFirst(monthYear(`${cur}-15`)))}
-      <small>${mi ? `🏢 ${mi.office} · 🏠 ${mi.home} · ${pct(mi.officePct)}` : ''}</small></h3><div class="cal">${cells}</div></div>`;
+      <small>${mi ? `🏢 ${mi.office} · 🏠 ${mi.home} · ${h(t('cal.monthDone', { pct: pct(mi.officePct) }))}` : ''}</small></h3><div class="cal">${cells}</div></div>`;
     cur = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, '0')}`;
   }
   $('#calendar').innerHTML = html;

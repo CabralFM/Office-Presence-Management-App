@@ -123,4 +123,7 @@ export default {
   'plan.swap': "Faltam {n} dia(s) de escritório para o mínimo. Troque {swap} dos dias planeados em 🏠 para 🏢 (toque no dia).",
   'alert.planSwap': "O seu planeamento fica {need} dia(s) abaixo do mínimo de escritório. Troque {swap} dos dias planeados em casa para escritório (Planeamento → toque no dia).",
   "sem.binding": "Meta obrigatória: {period} — pelo menos {required} de {base} dias no escritório. Semanas e meses são só referência de ritmo: um mês abaixo da percentagem compensa-se nos seguintes.",
+  "plan.head": "Projeção no fim do período (com o plano): {pct} no escritório",
+  "mt.pct": "% até hoje",
+  "cal.monthDone": "{pct} no mês até hoje",
 };

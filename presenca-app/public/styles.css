@@ -189,3 +189,5 @@ dialog h4 { margin: 14px 0 4px; }
 .binding { margin: 6px 0 10px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--primary) 12%, var(--card)); }
 a { color: var(--link, var(--primary)); }
 @media (prefers-color-scheme: dark) { :root { --link: #6ea8fe; } }
+.month h3 { flex-wrap: wrap; align-items: baseline; row-gap: 2px; }
+.month h3 small { flex-basis: 100%; }

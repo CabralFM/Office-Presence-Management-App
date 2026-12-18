@@ -226,7 +226,7 @@ export default {
   'sem.soFar': 'في المكتب حتى الآن',
   'mt.month': 'الشهر',
   'mt.workdays': 'أيام العمل',
-  'mt.pct': '% مكتب',
+  'mt.pct': "% حتى الآن",
   'mt.withPlan': 'مع الخطة',
   'mt.suggested': 'مقترح',
   'mt.recOf': '{rec} من {open}',
@@ -270,7 +270,7 @@ export default {
   'plan.clearConfirm': 'حذف كل التخطيط المستقبلي؟ (تبقى التسجيلات والغيابات.)',
   'plan.cleared': 'تم مسح {n} يوم.',
   'plan.filled': 'تم تخطيط {n} يوم.',
-  'plan.head': 'التوقع: {pct} في المكتب',
+  'plan.head': "التوقع في نهاية الفترة (مع الخطة): {pct} في المكتب",
   'plan.min': '{rule} ← الحد الأدنى {required} من {base}',
   'plan.minimum': 'الحد الأدنى',
   'plan.segOffice': 'المكتب (منجز)',
@@ -557,4 +557,5 @@ export default {
   "dash.monthsRef": "شهرًا بشهر (مرجع للوتيرة)",
   "alert.monthBelowRef": "انتهى {month} بنسبة {pct}% في المكتب ({office} من {decided} يومًا). لا يوجد هدف شهري: المهم مجموع الفترة فقط — عوّض في الأشهر القادمة.",
   "alert.monthPace": "الوتيرة المقترحة لشهر {month}: {rec} من أيام العمل المتبقية ({open}) في المكتب. يتبقى في الفترة {need} أيام مكتب ضمن {undecided} يوم عمل لم يُحدَّد.",
+  "cal.monthDone": "{pct} في الشهر حتى الآن",
 };
