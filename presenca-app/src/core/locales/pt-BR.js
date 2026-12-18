@@ -239,7 +239,7 @@ export default {
   'sem.soFar': 'no escritório até agora',
   'mt.month': 'Mês',
   'mt.workdays': 'Úteis',
-  'mt.pct': '% escr.',
+  'mt.pct': "% até hoje",
   'mt.withPlan': 'c/ plano',
   'mt.suggested': 'Sugerido',
   'mt.recOf': '{rec} de {open}',
@@ -285,7 +285,7 @@ export default {
   'plan.clearConfirm': 'Apagar todo o planejamento futuro? (Registros e ausências não são apagados.)',
   'plan.cleared': { one: '{n} dia limpo.', other: '{n} dias limpos.' },
   'plan.filled': { one: '{n} dia planejado.', other: '{n} dias planejados.' },
-  'plan.head': 'Projeção: {pct} no escritório',
+  'plan.head': "Projeção no fim do período (com o plano): {pct} no escritório",
   'plan.min': '{rule} → mínimo {required} de {base}',
   'plan.minimum': 'Mínimo',
   'plan.segOffice': 'Escritório (feito)',
@@ -580,4 +580,5 @@ export default {
   "dash.monthsRef": "Mês a mês (referência de ritmo)",
   "alert.monthBelowRef": "{month} fechou com {pct}% no escritório ({office} de {decided} dias). Não há meta mensal: só conta o total do período — compense nos próximos meses.",
   "alert.monthPace": "Ritmo sugerido para {month}: {rec} dos {open} dias úteis que faltam no escritório. No período faltam {need} dias de escritório em {undecided} dias úteis por decidir.",
+  "cal.monthDone": "{pct} no mês até hoje",
 };

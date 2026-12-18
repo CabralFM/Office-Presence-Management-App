@@ -225,7 +225,7 @@ export default {
   'sem.soFar': 'au bureau jusqu’ici',
   'mt.month': 'Mois',
   'mt.workdays': 'Ouvrés',
-  'mt.pct': '% bureau',
+  'mt.pct': "% à ce jour",
   'mt.withPlan': 'av. plan',
   'mt.suggested': 'Suggéré',
   'mt.recOf': '{rec} sur {open}',
@@ -269,7 +269,7 @@ export default {
   'plan.clearConfirm': 'Effacer tout le planning futur ? (Les saisies et absences sont conservées.)',
   'plan.cleared': { one: '{n} jour effacé.', other: '{n} jours effacés.' },
   'plan.filled': { one: '{n} jour planifié.', other: '{n} jours planifiés.' },
-  'plan.head': 'Projection : {pct} au bureau',
+  'plan.head': "Projection en fin de période (avec le planning) : {pct} au bureau",
   'plan.min': '{rule} → minimum {required} sur {base}',
   'plan.minimum': 'Minimum',
   'plan.segOffice': 'Bureau (fait)',
@@ -556,4 +556,5 @@ export default {
   "dash.monthsRef": "Mois par mois (repère de rythme)",
   "alert.monthBelowRef": "{month} s’est terminé à {pct} % au bureau ({office} sur {decided} jours). Il n’y a pas d’objectif mensuel : seul le total de la période compte — rattrapez les mois suivants.",
   "alert.monthPace": "Rythme conseillé pour {month} : {rec} des {open} jours ouvrés restants au bureau. Sur la période, il manque {need} jours de bureau sur {undecided} jours ouvrés à décider.",
+  "cal.monthDone": "{pct} ce mois-ci à ce jour",
 };

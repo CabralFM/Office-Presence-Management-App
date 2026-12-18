@@ -225,7 +225,7 @@ export default {
   'sem.soFar': 'in the office so far',
   'mt.month': 'Month',
   'mt.workdays': 'Work',
-  'mt.pct': '% office',
+  'mt.pct': "% so far",
   'mt.withPlan': 'w/ plan',
   'mt.suggested': 'Suggested',
   'mt.recOf': '{rec} of {open}',
@@ -269,7 +269,7 @@ export default {
   'plan.clearConfirm': 'Delete the whole future plan? (Records and absences are kept.)',
   'plan.cleared': { one: '{n} day cleared.', other: '{n} days cleared.' },
   'plan.filled': { one: '{n} day planned.', other: '{n} days planned.' },
-  'plan.head': 'Projection: {pct} in the office',
+  'plan.head': "End-of-period projection (with plan): {pct} in the office",
   'plan.min': '{rule} → minimum {required} of {base}',
   'plan.minimum': 'Minimum',
   'plan.segOffice': 'Office (done)',
@@ -556,4 +556,5 @@ export default {
   "dash.monthsRef": "Month by month (pace reference)",
   "alert.monthBelowRef": "{month} ended at {pct}% in the office ({office} of {decided} days). There is no monthly target: only the period total counts — make up for it in the coming months.",
   "alert.monthPace": "Suggested pace for {month}: {rec} of the {open} remaining working days in the office. The period still needs {need} office days over {undecided} undecided working days.",
+  "cal.monthDone": "{pct} this month so far",
 };
